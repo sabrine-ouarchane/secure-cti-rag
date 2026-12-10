@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Données générées (re-téléchargées par scripts/download_data.py)
+data/real/
+storage/
+eval/results/
+*.log
+
+# Secrets : ne jamais publier la vraie clé de signature
+.env
+*.key
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

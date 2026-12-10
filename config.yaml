@@ -1,0 +1,68 @@
+# Configuration du RAG sécurisé pour la Cyber Threat Intelligence
+
+llm:
+  # provider : "ollama" (local), "openai" (toute API compatible OpenAI : OpenAI, Groq, Together, LM Studio...)
+  #            ou "extractive" (aucun LLM : renvoie les passages cités, utile pour les tests)
+  provider: ollama
+  model: llama3.2:3b
+  base_url: http://localhost:11434          # Ollama ; pour Groq : https://api.groq.com/openai/v1
+  api_key_env: OPENAI_API_KEY               # nom de la variable d'environnement contenant la clé
+  temperature: 0.1
+  seed: null                                # ex. 42 pour des réponses reproductibles (Ollama / API)
+  max_tokens: 700
+
+embeddings:
+  # "sentence-transformers" (recommandé) ou "hashing" (secours sans dépendance)
+  backend: sentence-transformers
+  # multilingue : les questions sont en français, les sources (NVD, ATT&CK) en anglais
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+vectorstore:
+  # "chroma" (persistant) ou "memory" (numpy, en mémoire)
+  backend: chroma
+  path: ./storage/chroma
+  collection: cti_knowledge
+
+chunking:
+  chunk_size: 900        # caractères
+  chunk_overlap: 150
+
+retrieval:
+  top_k: 10              # passages récupérés avant filtrage (V5 : 10 candidats, le re-ranking trie ensuite)
+  final_k: 4             # passages gardés pour la génération
+  min_similarity: 0.20
+
+rerank:                  # V5 — re-classement par pertinence + contrôle de focalisation
+  enabled: true
+  backend: cross-encoder # "cross-encoder" (recommandé) ou "embedding" (secours)
+  model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1   # multilingue (questions FR, sources EN)
+  candidates: 10         # passages qui passent le filtrage sécurité avant re-classement
+  keep_ratio: 0.3        # on écarte un passage dont le score < 30 % du meilleur score
+  min_keep: 2            # mais on garde toujours au moins 2 passages
+  focus_top_n: 2         # la réponse doit citer au moins une des 2 sources les plus pertinentes
+
+provenance:              # V5 — la confiance vient du canal d'ingestion et de la signature, pas du document
+  manifest: data/procedures_manifest.json   # procédures signées par le RSSI (scripts/sign_procedures.py)
+  key_env: CTI_SIGNING_KEY                  # clé HMAC (en production : coffre-fort de secrets)
+  channel_trust:
+    official: 1.0                           # nvd_feed, attack_feed, kev_feed (URL vérifiée)
+    procedure_signed: 0.9
+    procedure_unsigned: 0.3                 # < min_trust : écartée
+    web_import: 0.5                         # plafond pour tout document importé, quel que soit son source_type
+
+security:
+  # Sources de confiance : score 0..1 utilisé pour pondérer et filtrer
+  trusted_sources:
+    mitre_attack: 1.0
+    nvd: 1.0
+    cisa_kev: 1.0
+    internal_procedure: 0.8
+    vendor_advisory: 0.8
+    blog: 0.4
+    unknown: 0.2
+  min_trust: 0.5                 # en dessous : passage écarté
+  max_age_days_cve: 1095         # au-delà : avertissement "donnée potentiellement obsolète"
+  block_injected_chunks: true    # écarter les passages contenant des instructions au modèle
+  require_citations: true        # refuser une réponse sans citation valide
+  min_grounding_score: 0.35      # en dessous : avertissement "ancrage partiel"
+  block_grounding_score: 0.20    # en dessous : réponse bloquée

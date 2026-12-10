@@ -1,0 +1,20 @@
+List,Card Name,Labels,Checklist
+Semaine 1,Comprendre le sujet et définir le périmètre,Recherche,objectifs; questions types; sources retenues
+Semaine 1,État de l'art RAG & sécurité des LLM,Recherche,RAG; OWASP Top 10 LLM; PoisonedRAG; injection indirecte
+Semaine 1,Choix techniques,Recherche,LLM Ollama/API; embeddings multilingues; ChromaDB; Streamlit
+Semaine 1,Collecte des données,Développement,MITRE ATT&CK; NVD API 2.0; CISA KEV; procédures internes
+Semaine 2,Ingestion et parsing,Développement,parser ATT&CK; parser NVD; parser Markdown
+Semaine 2,Chunking + embeddings + base vectorielle,Développement,chunking; modèle multilingue; ChromaDB
+Semaine 2,Recherche hybride,Développement,vectorielle; correspondance exacte CVE/Txxxx
+Semaine 2,Génération avec citations,Développement,prompt système; citations [S1]; LLM configurable
+Semaine 2,Interface de démo Streamlit,Développement,interface; affichage des sources
+Semaine 3,Modèle de menace,Sécurité,trompeur; obsolète; injection; hallucination
+Semaine 3,Corpus adversarial,Sécurité,2 docs trompeurs; 1 obsolète; 3 injections
+Semaine 3,Défenses ingestion & récupération,Sécurité,confiance; quarantaine; fraîcheur; vérification croisée NVD; refus ID inconnu
+Semaine 3,Défenses prompt & sortie,Sécurité,spotlighting; échappement; citations; ancrage; ID inventés
+Semaine 3,Tests unitaires,Sécurité,14 tests pytest
+Semaine 4,Évaluation naïf vs sécurisé,Évaluation,lancer avec Ollama; report.md; analyse des échecs
+Semaine 4,Ajouter 10 questions d'évaluation,Évaluation,questions sur données réelles
+Semaine 4,Rapport,Rédaction,intro; état de l'art; architecture; attaques; défenses; résultats; limites
+Semaine 4,Présentation + démo,Rédaction,slides; démo naïf vs sécurisé
+Semaine 4,Publier sur GitHub,Rédaction,README; captures; licence

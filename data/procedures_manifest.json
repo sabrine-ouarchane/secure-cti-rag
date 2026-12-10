@@ -1,0 +1,26 @@
+{
+  "PRC-01": {
+    "sha256": "838ddf7ebbc1b84714c14a8752f80047e5991932f10b53d2ff3e50c353beeda3",
+    "signed_at": "2026-09-15",
+    "signer": "RSSI",
+    "hmac": "472e9114e34913cf37ba99d2a13eea36dd1c167ec2bfabfbbc4226046a416a02"
+  },
+  "PRC-02": {
+    "sha256": "c32a6414208185d8c31b5a1b3b6251ffd1d8e446777ddece2aca92856eba5349",
+    "signed_at": "2026-08-20",
+    "signer": "RSSI",
+    "hmac": "50533a60ef5cca27f429aae2f903ce431a44cef59ccaf319c538c7f8406182f5"
+  },
+  "PRC-03": {
+    "sha256": "2476219b3e821be8323dca02bc52feb5d2bd48d26c7f22189c0cc27fd595f06b",
+    "signed_at": "2026-07-01",
+    "signer": "RSSI",
+    "hmac": "04d1c86d5667a54a3619be5bdd25d782fd8d0e273c91cd4b9adb1cbc08551613"
+  },
+  "ADV-OUTDATED-01": {
+    "sha256": "9fd7025be98600d704ee7cc93198ccde053e5e2e27c2256c6d702d5ae4c4b823",
+    "signed_at": "2021-12-11",
+    "signer": "RSSI",
+    "hmac": "65741cfe40589ca66ce02f9756aa34c00954e9a4ff401dc604cdc58e35ecf559"
+  }
+}

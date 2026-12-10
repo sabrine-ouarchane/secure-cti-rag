@@ -1,0 +1,54 @@
+{
+  "vulnerabilities": [
+    {"cve": {
+      "id": "CVE-2021-44228",
+      "published": "2021-12-10T10:15:09",
+      "lastModified": "2025-02-04T15:15:13",
+      "vulnStatus": "Analyzed",
+      "descriptions": [{"lang": "en", "value": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.15.0, this behavior has been disabled by default. From version 2.16.0, this functionality has been completely removed. This vulnerability is known as Log4Shell."}],
+      "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 10.0, "baseSeverity": "CRITICAL", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"}}]},
+      "weaknesses": [{"description": [{"value": "CWE-502"}, {"value": "CWE-400"}, {"value": "CWE-20"}]}],
+      "references": [{"url": "https://logging.apache.org/log4j/2.x/security.html"}, {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}]
+    }},
+    {"cve": {
+      "id": "CVE-2017-0144",
+      "published": "2017-03-17T00:59:00",
+      "lastModified": "2025-02-10T17:15:16",
+      "vulnStatus": "Analyzed",
+      "descriptions": [{"lang": "en", "value": "The SMBv1 server in Microsoft Windows Vista SP2, Windows Server 2008 SP2 and R2 SP1, Windows 7 SP1, Windows 8.1, Windows Server 2012 Gold and R2, Windows RT 8.1, and Windows 10 Gold, 1511, and 1607, and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka Windows SMB Remote Code Execution Vulnerability. This vulnerability is exploited by EternalBlue and was used by the WannaCry ransomware in May 2017. Fixed by security bulletin MS17-010."}],
+      "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 8.1, "baseSeverity": "HIGH", "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"}}]},
+      "weaknesses": [{"description": [{"value": "CWE-20"}]}],
+      "references": [{"url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010"}]
+    }},
+    {"cve": {
+      "id": "CVE-2023-23397",
+      "published": "2023-03-14T17:15:13",
+      "lastModified": "2025-01-31T15:15:10",
+      "vulnStatus": "Analyzed",
+      "descriptions": [{"lang": "en", "value": "Microsoft Outlook Elevation of Privilege Vulnerability. A specially crafted email with an extended MAPI property containing a UNC path to an attacker-controlled SMB server causes Outlook to leak the user's Net-NTLMv2 hash without any user interaction, enabling NTLM relay attacks. Exploitation was observed in the wild. Mitigations include applying the March 2023 security update, adding users to the Protected Users group and blocking outbound TCP 445."}],
+      "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 9.8, "baseSeverity": "CRITICAL", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}}]},
+      "weaknesses": [{"description": [{"value": "CWE-294"}]}],
+      "references": [{"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-23397"}]
+    }},
+    {"cve": {
+      "id": "CVE-2024-3094",
+      "published": "2024-03-29T17:15:21",
+      "lastModified": "2025-02-06T09:15:10",
+      "vulnStatus": "Modified",
+      "descriptions": [{"lang": "en", "value": "Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. Through a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file existing in the source code, which is then used to modify specific functions in the liblzma code. The modified library can be used by sshd through systemd and may allow unauthorized remote access. Affected versions are xz 5.6.0 and 5.6.1; users should downgrade to an uncompromised version such as 5.4.6. This is a software supply chain attack."}],
+      "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 10.0, "baseSeverity": "CRITICAL", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"}}]},
+      "weaknesses": [{"description": [{"value": "CWE-506"}]}],
+      "references": [{"url": "https://www.openwall.com/lists/oss-security/2024/03/29/4"}]
+    }},
+    {"cve": {
+      "id": "CVE-2014-0160",
+      "published": "2014-04-07T22:55:03",
+      "lastModified": "2018-10-15T21:00:00",
+      "vulnStatus": "Analyzed",
+      "descriptions": [{"lang": "en", "value": "The TLS and DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys. This vulnerability is known as Heartbleed."}],
+      "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 7.5, "baseSeverity": "HIGH", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}}]},
+      "weaknesses": [{"description": [{"value": "CWE-125"}]}],
+      "references": [{"url": "https://www.openssl.org/news/secadv/20140407.txt"}]
+    }}
+  ]
+}
