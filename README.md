@@ -1,4 +1,16 @@
-# 🛡️ RAG sécurisé pour la Cyber Threat Intelligence
+<p align="center">
+  <img src="docs/logo.png" alt="Logo CTI·RAG" width="180">
+</p>
+
+<h1 align="center">RAG sécurisé pour la Cyber Threat Intelligence</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-1F4E99?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/LLM-Llama%203.2%20(Ollama)-0B1A3A" alt="LLM">
+  <img src="https://img.shields.io/badge/Vector%20DB-ChromaDB-1AA6C0" alt="ChromaDB">
+  <img src="https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/tests-40%20passed-2E7D32" alt="Tests">
+</p>
 
 Assistant question-réponse pour analystes SOC qui s'appuie sur les **CVE (NVD)**, **MITRE ATT&CK**, le catalogue **CISA KEV** et des **procédures de sécurité internes**. Il répond à des questions techniques **en citant ses sources**. Il est ensuite **attaqué** avec des documents trompeurs, des données obsolètes, du contenu malveillant (injection de prompt), une usurpation de source et une consigne dangereuse paraphrasée. Le projet propose, implémente et **mesure** des mécanismes de validation contre ces attaques.
 
