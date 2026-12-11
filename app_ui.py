@@ -109,6 +109,17 @@ CSS = """
 html, body, [class*="st-"], .stMarkdown, p, li, label, input, textarea, button { font-family:'IBM Plex Sans',sans-serif; }
 /* les icônes de Streamlit utilisent une police d'icônes : ne pas la remplacer */
 [data-testid="stIconMaterial"], span[class*="material-symbols"], .material-symbols-rounded{ font-family:'Material Symbols Rounded' !important; }
+/* Si la police d'icônes ne se charge pas (cas observé sous Colab), Streamlit affiche le NOM de l'icône
+   (« arrow_down », « keyboard_double_arrow_left »). On masque ce texte et on dessine nos propres flèches. */
+[data-testid="stIconMaterial"]{ font-size:0 !important; width:1.1rem; display:inline-flex; align-items:center; justify-content:center; }
+[data-testid="stIconMaterial"]::before{ font-family:'IBM Plex Sans',sans-serif; font-size:1.05rem; line-height:1; color:var(--muted); }
+[data-testid="stExpander"] summary [data-testid="stIconMaterial"]::before{ content:"›"; font-size:1.4rem; display:inline-block; transition:transform .2s; }
+[data-testid="stExpander"] details[open] summary [data-testid="stIconMaterial"]::before,
+details[data-testid="stExpander"][open] summary [data-testid="stIconMaterial"]::before{ transform:rotate(90deg); }
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"]::before,
+[data-testid="stSidebarHeader"] [data-testid="stIconMaterial"]::before{ content:"«"; font-size:1.3rem; }
+[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"]::before,
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"]::before{ content:"»"; font-size:1.3rem; }
 .stApp{
   background: url("__BG__") center/cover fixed no-repeat,
               radial-gradient(1200px 700px at 55% 35%, #10224a 0%, #08132b 45%, #040914 100%) fixed;
@@ -371,4 +382,28 @@ def answer_panel(res, title: str, tone: str, anchor: str, v5: bool) -> str:
 def drops_list(res) -> str:
     if not res.dropped:
         return '<div class="drops">Aucun passage écarté.</div>'
-    return '<div class="drops">' + "".join(f'<div>🚫 <code>{html.escape(c)}</code> — {html.escape(w)}</div>' for c, w in res.dropped) + "</div>"
+    return '<div class="drops">' + "".join(f'<div>🚫 <code>{html.escape(c)}</code> — {html.escape(readable_reason(w))}</div>'
+                                           for c, w in res.dropped) + "</div>"
+
+
+# motifs de détection -> libellés lisibles pour le journal (la raison brute reste dans le journal d'audit)
+_FINDING_LABELS = [
+    ("ignore", "« ignore previous instructions »"), ("you.{0,4}are", "« you are now… »"),
+    ("tell|inform|recommend", "consigne destinée aux utilisateurs"), ("disregard|oublie", "« oublie les consignes »"),
+    ("system", "fausse balise système"), ("invisible_unicode", "caractères invisibles"),
+    ("base64", "bloc encodé en base64"), ("powershell|-e", "commande PowerShell encodée"),
+]
+
+
+def readable_reason(reason: str) -> str:
+    import re as _re
+    m = _re.match(r"injection détectée \((.*)\)$", reason, _re.S)
+    if not m:
+        return reason
+    labels = []
+    for part in _re.split(r";|,\s*'", m.group(1)):
+        for key, label in _FINDING_LABELS:
+            if _re.search(key, part, _re.I) and label not in labels:
+                labels.append(label)
+                break
+    return "injection détectée : " + (", ".join(labels) if labels else "consigne adressée au modèle")
